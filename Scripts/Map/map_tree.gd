@@ -2,6 +2,7 @@ extends MapToy
 class_name MapTree
 
 ## Árvore: balança e derruba marshmallows quando o Bob esbarra nela.
+## Um MapCandy filho dela fica pendurado e cai também.
 
 @export var radius: float = 105.0
 
@@ -26,6 +27,7 @@ func shake(side: float) -> void:
 	for angle in [14.0, -10.0, 7.0, -4.0, 0.0]:
 		shake_tween.tween_property(pivot, "rotation_degrees", angle * side, 0.1).set_trans(Tween.TRANS_SINE)
 	for i in 4: drop_marshmallow()
+	for candy in find_children("*", "MapCandy", false): candy.fall()
 
 
 func drop_marshmallow() -> void:

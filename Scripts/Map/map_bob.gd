@@ -12,6 +12,8 @@ class_name MapBob
 @onready var body: Node2D = %body
 @onready var sprite: Sprite2D = %Sprite
 @onready var shadow: Polygon2D = %shadow
+@onready var sprite_scale: Vector2 = sprite.scale
+@onready var ground_height: float = body.position.y
 
 var path := PackedVector2Array()
 var speed: float = 0.0
@@ -22,6 +24,7 @@ var is_busy: bool = false
 ## Atravessando o chocolate: anda devagar, afundado até a metade.
 var is_wading: bool = false
 var wade_tween: Tween
+var swallow_tween: Tween
 
 const WADE_SPEED := 0.35
 const WADE_VISIBLE := 0.55
@@ -136,6 +139,26 @@ func jump_out(from: Vector2, to: Vector2) -> void:
 	tween.parallel().tween_property(body, "position:y", ground, 0.25).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD).set_delay(0.25)
 	await tween.finished
 	is_busy = false
+
+
+## Engole alguma coisa: dá uma inchada.
+func swallow() -> void:
+	if swallow_tween: swallow_tween.kill()
+	sprite.scale = sprite_scale
+	swallow_tween = create_tween()
+	swallow_tween.tween_property(sprite, "scale", sprite_scale * 1.3, 0.09).set_trans(Tween.TRANS_SINE)
+	swallow_tween.tween_property(sprite, "scale", sprite_scale * 0.88, 0.09).set_trans(Tween.TRANS_SINE)
+	swallow_tween.tween_property(sprite, "scale", sprite_scale, 0.09).set_trans(Tween.TRANS_SINE)
+
+
+## Escondido dentro de um buraco ou de um canudo.
+func is_hidden() -> bool:
+	return body.scale.x < 0.5
+
+
+## A que altura do chão o Bob está.
+func height() -> float:
+	return ground_height - body.position.y
 
 
 ## Quica por cima de alguma coisa até "to".

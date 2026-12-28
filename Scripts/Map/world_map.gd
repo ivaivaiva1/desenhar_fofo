@@ -17,6 +17,8 @@ class_name WorldMap
 @onready var click_mark: Node2D = %click_mark
 @onready var total_label: Label = %total_label
 @onready var total_star: StarRow = %total_star
+@onready var candy_counter: Node2D = %candy_counter
+@onready var candy_label: Label = %candy_label
 
 ## Quanto o Bob fica longe da beirada e dos obstáculos.
 const WALK_MARGIN := 45.0
@@ -24,6 +26,10 @@ const WALK_MARGIN := 45.0
 var pieces: Array[MapPiece] = []
 var entrances: Array[MapEntrance] = []
 var toys: Array[MapToy] = []
+## Todos os doces do mapa, mesmo os que estão em pedaços fechados.
+var candies: Array[MapCandy] = []
+## A estrela dos doces. Um mapa sem doces não tem.
+var candy_star: MapStar
 var hovered_entrance: MapEntrance
 var is_ready_to_walk: bool = false
 var last_target := Vector2.INF
@@ -42,14 +48,14 @@ func _ready() -> void:
 	Progress.set_last_world(world)
 	MusicManager.keep_playing(SoundsList.CANDY_WORLD)
 	total_star.set_stars([true])
-	camera.limit_right = int(map_size.x)
-	camera.limit_bottom = int(map_size.y)
 	
 	for node in get_tree().get_nodes_in_group("MapEntrance"):
 		if node is LevelHole: node.start(world)
 	for piece in ground.find_children("*", "MapPiece", false):
 		pieces.append(piece)
 		if piece.stars_needed > Progress.get_seen_stars(world): piece.close()
+	
+	start_candies()
 	
 	# Sem isto, o Bob tentaria andar por um pedaço novo antes de o caminho existir.
 	NavigationServer2D.map_set_use_async_iterations(ground.get_navigation_map(), false)
@@ -71,6 +77,61 @@ func update_open_things() -> void:
 
 func is_in_open_piece(node: Node) -> bool:
 	return !pieces.any(func(piece: MapPiece): return !piece.is_open and piece.is_ancestor_of(node))
+
+
+func start_candies() -> void:
+	candies.assign(get_tree().get_nodes_in_group("MapCandy"))
+	for candy in candies:
+		var id := str(ground.get_path_to(candy))
+		candy.start(id, Progress.has_candy(world, id))
+	candy_counter.visible = !candies.is_empty()
+	update_candy_label()
+	
+	candy_star = find_child("candy_star")
+	if candy_star != null and all_candies_collected() and !Progress.has_map_star(world):
+		candy_star.show_star()
+
+
+# Só o que já foi comido: o total entregaria que ainda há mapa para abrir.
+func update_candy_label() -> void:
+	candy_label.text = str(candies.filter(func(candy: MapCandy): return candy.is_collected).size())
+
+
+func all_candies_collected() -> bool:
+	return !candies.is_empty() and candies.all(func(candy: MapCandy): return candy.is_collected)
+
+
+func collect_things() -> void:
+	for candy in candies:
+		if !candy.is_reached_by(bob): continue
+		candy.collect()
+		bob.swallow()
+		Progress.add_candy(world, candy.id)
+		update_candy_label()
+		if all_candies_collected() and candy_star != null: show_candy_star()
+	
+	if candy_star == null or !candy_star.is_available or bob.is_busy: return
+	if candy_star.global_position.distance_to(bob.global_position) <= candy_star.radius:
+		candy_star.collect()
+		bob.swallow()
+		Progress.add_map_star(world)
+		total_label.text = str(Progress.total_stars())
+		open_new_pieces()
+
+
+## O Bob para, e a câmera mostra a estrela aparecendo.
+func show_candy_star() -> void:
+	while bob.is_busy: await get_tree().process_frame
+	bob.stop()
+	bob.is_busy = true
+	await get_tree().create_timer(0.4).timeout
+	camera_focus = candy_star
+	await get_tree().create_timer(0.9).timeout
+	await candy_star.appear()
+	await get_tree().create_timer(0.5).timeout
+	camera_focus = null
+	bob.is_busy = false
+	bob.stand_up()
 
 
 func bake_ground() -> void:
@@ -112,11 +173,29 @@ func place_bob() -> void:
 		)
 		if came_from_level or came_from_world: came_from = entrance
 	
-	if came_from != null: bob.global_position = came_from.global_position
-	camera.global_position = bob.global_position
-	camera.reset_smoothing()
+	move_bob_to(came_from.global_position if came_from != null else bob.global_position)
 	if came_from != null:
 		await bob.jump_out(came_from.global_position, came_from.global_position + came_from.exit_offset)
+
+
+## Leva o Bob e a câmera de uma vez, sem rolar até lá.
+func move_bob_to(point: Vector2) -> void:
+	bob.global_position = point
+	update_camera()
+	camera.reset_smoothing()
+
+
+func update_camera() -> void:
+	camera.global_position = bob.global_position if camera_focus == null else camera_focus.global_position
+	var area := Rect2(Vector2.ZERO, map_size)
+	for piece in pieces:
+		if piece.camera_area.has_point(camera.global_position): area = piece.camera_area
+	if camera.limit_left == int(area.position.x) and camera.limit_top == int(area.position.y) and camera.limit_bottom == int(area.end.y): return
+	camera.limit_left = int(area.position.x)
+	camera.limit_top = int(area.position.y)
+	camera.limit_right = int(area.end.x)
+	camera.limit_bottom = int(area.end.y)
+	camera.reset_smoothing()
 
 
 ## Mostra, um por vez, os pedaços que as estrelas novas abriram.
@@ -146,8 +225,9 @@ func wait_for_transition() -> void:
 
 
 func _process(_delta: float) -> void:
-	camera.global_position = bob.global_position if camera_focus == null else camera_focus.global_position
+	update_camera()
 	update_hover()
+	collect_things()
 	if !bob.is_busy:
 		for toy in toys:
 			toy.update_toy(self)
@@ -199,7 +279,7 @@ func hop_bob(center: Vector2, destination: Vector2, distance: float, height: flo
 	
 	await bob.hop_to(find_landing(center, direction, distance), height, 0.55)
 	last_target = Vector2.INF
-	if destination.distance_to(center) > distance:
+	if destination != center:
 		bob.roll_along(find_path(destination))
 	else:
 		_on_bob_stopped()

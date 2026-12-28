@@ -21,6 +21,15 @@ func _ready() -> void:
 
 ## "center" é onde o círculo fecha, em pixels da tela do jogo (1920x1080).
 func change_scene(path: String, center := Vector2(960, 540)) -> void:
+	var change := func():
+		get_tree().change_scene_to_file(path)
+		await get_tree().scene_changed
+	cover(change, center)
+
+
+## Fecha o círculo, faz "action" com a tela preta e abre de novo.
+## Termina quando a tela começa a abrir.
+func cover(action: Callable, center := Vector2(960, 540)) -> void:
 	if is_changing: return
 	is_changing = true
 	rect.visible = true
@@ -28,14 +37,17 @@ func change_scene(path: String, center := Vector2(960, 540)) -> void:
 	rect.material.set_shader_parameter("center", center)
 	await _animate(1.0, 0.0)
 	
-	get_tree().change_scene_to_file(path)
-	await get_tree().scene_changed
+	await action.call()
 	# Dois quadros para a cena nova se posicionar antes de aparecer.
 	await get_tree().process_frame
 	await get_tree().process_frame
 	
 	rect.material.set_shader_parameter("center", rect.size / 2.0)
 	is_changing = false
+	_open()
+
+
+func _open() -> void:
 	await _animate(0.0, 1.0)
 	if !is_changing: rect.visible = false
 

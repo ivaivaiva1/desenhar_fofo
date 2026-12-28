@@ -9,6 +9,8 @@ class_name MapPiece
 ## - todo o resto são objetos, que brotam um por um quando o pedaço aparece.
 
 @export var stars_needed: int = 0
+## Para lugares longe do mapa principal: o que a câmera mostra quando o Bob está aqui.
+@export var camera_area := Rect2()
 
 const GROUND_NAMES := ["under", "land", "paint"]
 

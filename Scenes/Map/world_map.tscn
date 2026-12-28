@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/Map/world_map.gd" id="1"]
 [ext_resource type="PackedScene" path="res://Scenes/Map/map_bob.tscn" id="bob"]
+[ext_resource type="Texture2D" uid="uid://dgt64h8fkfp17" path="res://Sprites/Candy/donut.png" id="donut"]
 [ext_resource type="FontFile" uid="uid://cvngtcdy0lodq" path="res://Fonts/Super Mario Bros. NES.ttf" id="font"]
 [ext_resource type="Script" path="res://Scripts/Map/star_row.gd" id="star"]
 
@@ -55,6 +56,29 @@ theme_override_colors/font_outline_color = Color(0.35686275, 0.16470589, 0.30196
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="candy_counter" type="Node2D" parent="hud"]
+unique_name_in_owner = true
+position = Vector2(70, 152)
+
+[node name="Sprite2D" type="Sprite2D" parent="hud/candy_counter"]
+texture = ExtResource("donut")
+
+[node name="candy_label" type="Label" parent="hud/candy_counter"]
+unique_name_in_owner = true
+offset_left = 50.0
+offset_top = -26.0
+offset_right = 350.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.35686275, 0.16470589, 0.3019608, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36
 text = "0"
 horizontal_alignment = 0
 vertical_alignment = 1

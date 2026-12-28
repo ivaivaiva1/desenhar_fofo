@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" path="res://Scenes/Map/map_tree.tscn" id="tree"]
 [ext_resource type="PackedScene" path="res://Scenes/Map/map_mountain.tscn" id="mountain"]
 [ext_resource type="PackedScene" path="res://Scenes/Map/map_straw.tscn" id="straw"]
+[ext_resource type="PackedScene" path="res://Scenes/Map/map_tunnel.tscn" id="tunnel"]
+[ext_resource type="PackedScene" path="res://Scenes/Map/map_candy.tscn" id="candy"]
+[ext_resource type="PackedScene" path="res://Scenes/Map/map_star.tscn" id="star"]
 [ext_resource type="Script" path="res://Scripts/Map/map_piece.gd" id="piece"]
 [ext_resource type="Script" path="res://Scripts/Map/map_lake.gd" id="lake"]
 [ext_resource type="Texture2D" uid="uid://cr5gpqgpgu22a" path="res://Sprites/Candy/sorvete.png" id="ice"]
@@ -209,6 +212,12 @@ position = Vector2(-170, -120)
 [node name="jelly_pink1" parent="ground/piece_start" instance=ExtResource("jelly_pink")]
 position = Vector2(-60, 140)
 
+[node name="candy_star" parent="ground/piece_start" instance=ExtResource("star")]
+position = Vector2(-10, -130)
+
+[node name="candy1" parent="ground/piece_start" instance=ExtResource("candy")]
+position = Vector2(70, 110)
+
 [node name="piece_pudding" type="Node2D" parent="ground"]
 y_sort_enabled = true
 position = Vector2(1060, 1120)
@@ -397,6 +406,9 @@ position = Vector2(180, 110)
 
 [node name="tree1" parent="ground/piece_pudding" instance=ExtResource("tree")]
 position = Vector2(270, -110)
+
+[node name="candy1" parent="ground/piece_pudding" instance=ExtResource("candy")]
+position = Vector2(-190, -10)
 
 [node name="piece_grove" type="Node2D" parent="ground"]
 y_sort_enabled = true
@@ -769,10 +781,10 @@ end_cap_mode = 2
 [node name="mountain1" parent="ground/piece_mountain" instance=ExtResource("mountain")]
 position = Vector2(-180, 100)
 
-[node name="Level 8" parent="ground/piece_mountain" instance=ExtResource("hole")]
+[node name="tunnel" parent="ground/piece_mountain" node_paths=PackedStringArray("exit") instance=ExtResource("tunnel")]
 position = Vector2(-180, 0)
-level = 8
-is_secret = true
+exit = NodePath("../../secret_island/tunnel")
+exit_offset = Vector2(0, 200)
 
 [node name="Level 4" parent="ground/piece_mountain" instance=ExtResource("hole")]
 position = Vector2(180, -20)
@@ -783,6 +795,9 @@ position = Vector2(50, -170)
 
 [node name="jelly_yellow1" parent="ground/piece_mountain" instance=ExtResource("jelly_yellow")]
 position = Vector2(320, 120)
+
+[node name="candy1" parent="ground/piece_mountain" instance=ExtResource("candy")]
+position = Vector2(80, 165)
 
 [node name="piece_lake" type="Node2D" parent="ground"]
 y_sort_enabled = true
@@ -1023,6 +1038,9 @@ position = Vector2(360, 110)
 [node name="jelly_purple1" parent="ground/piece_lake" instance=ExtResource("jelly_purple")]
 position = Vector2(0, 200)
 
+[node name="candy1" parent="ground/piece_lake" instance=ExtResource("candy")]
+position = Vector2(-160, 5)
+
 [node name="piece_beach" type="Node2D" parent="ground"]
 y_sort_enabled = true
 position = Vector2(1840, 1620)
@@ -1252,6 +1270,9 @@ position = Vector2(-980, -100)
 [node name="mouth_b" parent="ground/piece_beach/straw1" index="3"]
 position = Vector2(-250, 30)
 
+[node name="candy1" parent="ground/piece_beach" instance=ExtResource("candy")]
+position = Vector2(-100, 120)
+
 [node name="piece_peak" type="Node2D" parent="ground"]
 y_sort_enabled = true
 position = Vector2(2560, 560)
@@ -1472,6 +1493,9 @@ position = Vector2(-1020, -160)
 [node name="mouth_b" parent="ground/piece_peak/straw1" index="3"]
 position = Vector2(-270, -160)
 
+[node name="candy1" parent="ground/piece_peak" instance=ExtResource("candy")]
+position = Vector2(110, -215)
+
 [node name="piece_door" type="Node2D" parent="ground"]
 y_sort_enabled = true
 position = Vector2(2960, 1240)
@@ -1689,6 +1713,296 @@ position = Vector2(-140, 160)
 [node name="mouth_b" parent="ground/piece_door/straw1" index="3"]
 position = Vector2(-760, 410)
 
+[node name="secret_island" type="Node2D" parent="ground"]
+y_sort_enabled = true
+position = Vector2(1800, 4200)
+script = ExtResource("piece")
+stars_needed = 0
+camera_area = Rect2(840, 3660, 1920, 1080)
+
+[node name="under" type="Node2D" parent="ground/secret_island"]
+z_index = -12
+
+[node name="sea" type="Polygon2D" parent="ground/secret_island/under"]
+color = Color(0.36, 0.29, 0.55, 1)
+polygon = PackedVector2Array(-1400, -900, 1400, -900, 1400, 900, -1400, 900)
+
+[node name="shore" type="Polygon2D" parent="ground/secret_island/under"]
+color = Color(0.36, 0.2, 0.16, 1)
+polygon = PackedVector2Array(421, 113, 397, 158, 361, 198, 314, 234, 255, 267, 185, 295, 113, 312, 38, 319, -39, 316, -118, 302, -190, 283, -255, 260, -314, 232, -366, 199, -406, 161, -434, 120, -451, 75, -456, 26, -445, -20, -418, -62, -375, -101, -316, -137, -252, -166, -184, -189, -111, -206, -33, -217, 41, -220, 113, -214, 181, -200, 245, -179, 301, -150, 348, -115, 386, -74, 415, -26, 430, 21, 433, 67)
+
+[node name="cream" type="Polygon2D" parent="ground/secret_island/under"]
+color = Color(1, 0.95, 0.88, 1)
+polygon = PackedVector2Array(421, 87, 397, 132, 361, 172, 314, 208, 255, 241, 185, 269, 113, 286, 38, 293, -39, 290, -118, 276, -190, 257, -255, 234, -314, 206, -366, 173, -406, 135, -434, 94, -451, 49, -456, 0, -445, -46, -418, -88, -375, -127, -316, -163, -252, -192, -184, -215, -111, -232, -33, -243, 41, -246, 113, -240, 181, -226, 245, -205, 301, -176, 348, -141, 386, -100, 415, -52, 430, -5, 433, 41)
+
+[node name="land" type="Node2D" parent="ground/secret_island"]
+z_index = -10
+
+[node name="island" type="Polygon2D" parent="ground/secret_island/land"]
+color = Color(0.66, 0.9, 0.79, 1)
+polygon = PackedVector2Array(421, 67, 397, 112, 361, 152, 314, 188, 255, 221, 185, 249, 113, 266, 38, 273, -39, 270, -118, 256, -190, 237, -255, 214, -314, 186, -366, 153, -406, 115, -434, 74, -451, 29, -456, -20, -445, -66, -418, -108, -375, -147, -316, -183, -252, -212, -184, -235, -111, -252, -33, -263, 41, -266, 113, -260, 181, -246, 245, -225, 301, -196, 348, -161, 386, -120, 415, -72, 430, -25, 433, 21)
+
+[node name="paint" type="Node2D" parent="ground/secret_island"]
+z_index = -9
+
+[node name="trail_border1" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(-260, 50, -258, 50, -252, 51, -245, 53, -235, 55, -222, 57, -208, 60, -190, 63, -170, 67, -150, 69, -130, 71, -110, 71, -90, 69, -70, 67, -50, 63, -30, 58, -10, 52, 10, 45, 30, 38, 49, 29, 68, 21, 88, 11, 107, 1, 126, -9, 144, -21, 161, -30, 175, -39, 187, -46, 196, -52, 203, -56, 208, -59, 210, -60)
+width = 104.0
+default_color = Color(0.86, 0.55, 0.36, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="trail1" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(-260, 50, -258, 50, -252, 51, -245, 53, -235, 55, -222, 57, -208, 60, -190, 63, -170, 67, -150, 69, -130, 71, -110, 71, -90, 69, -70, 67, -50, 63, -30, 58, -10, 52, 10, 45, 30, 38, 49, 29, 68, 21, 88, 11, 107, 1, 126, -9, 144, -21, 161, -30, 175, -39, 187, -46, 196, -52, 203, -56, 208, -59, 210, -60)
+width = 84.0
+default_color = Color(0.99, 0.85, 0.62, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle161" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(-423, 33, -425, 57)
+width = 9.0
+default_color = Color(0.65, 0.45, 0.85, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle162" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(253, -224, 268, -205)
+width = 9.0
+default_color = Color(0.55, 0.83, 0.93, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle163" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(-217, -127, -220, -103)
+width = 9.0
+default_color = Color(0.55, 0.83, 0.93, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle164" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(261, -185, 238, -178)
+width = 9.0
+default_color = Color(0.91, 0.2, 0.31, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle165" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(-99, 211, -99, 235)
+width = 9.0
+default_color = Color(0.55, 0.83, 0.93, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle166" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(352, -105, 353, -81)
+width = 9.0
+default_color = Color(1, 1, 1, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle167" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(298, 84, 296, 108)
+width = 9.0
+default_color = Color(0.91, 0.2, 0.31, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle168" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(-291, 139, -270, 151)
+width = 9.0
+default_color = Color(0.91, 0.2, 0.31, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle169" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(49, -136, 34, -117)
+width = 9.0
+default_color = Color(0.55, 0.83, 0.93, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle170" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(295, 45, 311, 62)
+width = 9.0
+default_color = Color(0.55, 0.83, 0.93, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle171" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(52, 187, 73, 200)
+width = 9.0
+default_color = Color(0.55, 0.83, 0.93, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle172" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(180, 184, 204, 187)
+width = 9.0
+default_color = Color(1, 1, 1, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle173" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(352, 24, 349, 48)
+width = 9.0
+default_color = Color(0.55, 0.83, 0.93, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle174" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(103, -244, 109, -220)
+width = 9.0
+default_color = Color(1, 0.82, 0.25, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle175" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(284, 116, 266, 132)
+width = 9.0
+default_color = Color(0.91, 0.2, 0.31, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle176" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(1, -71, 18, -55)
+width = 9.0
+default_color = Color(0.65, 0.45, 0.85, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle177" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(173, 165, 155, 180)
+width = 9.0
+default_color = Color(1, 1, 1, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle178" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(183, 104, 159, 108)
+width = 9.0
+default_color = Color(0.55, 0.83, 0.93, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="sprinkle179" type="Line2D" parent="ground/secret_island/paint"]
+points = PackedVector2Array(-95, -117, -89, -93)
+width = 9.0
+default_color = Color(1, 1, 1, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="tunnel" parent="ground/secret_island" node_paths=PackedStringArray("exit") instance=ExtResource("tunnel")]
+position = Vector2(-260, 50)
+exit = NodePath("../../piece_mountain/tunnel")
+exit_offset = Vector2(0, 130)
+
+[node name="Level 8" parent="ground/secret_island" instance=ExtResource("hole")]
+position = Vector2(210, -60)
+level = 8
+is_secret = true
+
+[node name="tree1" parent="ground/secret_island" instance=ExtResource("tree")]
+position = Vector2(-140, -120)
+
+[node name="tree2" parent="ground/secret_island" instance=ExtResource("tree")]
+position = Vector2(350, 60)
+
+[node name="jelly_yellow1" parent="ground/secret_island" instance=ExtResource("jelly_yellow")]
+position = Vector2(80, 160)
+
+[node name="jelly_purple1" parent="ground/secret_island" instance=ExtResource("jelly_purple")]
+position = Vector2(0, -140)
+
+[node name="ice1" type="StaticBody2D" parent="ground/secret_island"]
+position = Vector2(-380, -20)
+
+[node name="shadow" type="Polygon2D" parent="ground/secret_island/ice1"]
+color = Color(0, 0, 0, 0.2)
+polygon = PackedVector2Array(29, 0, 27, 5, 23, 10, 17, 14, 9, 16, 0, 17, -9, 16, -17, 14, -23, 10, -27, 5, -29, 0, -27, -5, -23, -10, -17, -14, -9, -16, -0, -17, 9, -16, 17, -14, 23, -10, 27, -5)
+
+[node name="Sprite2D" type="Sprite2D" parent="ground/secret_island/ice1"]
+position = Vector2(0, -67)
+scale = Vector2(2, 2)
+texture = ExtResource("ice")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ground/secret_island/ice1"]
+polygon = PackedVector2Array(26, 0, 23, 7, 13, 12, 0, 14, -13, 12, -23, 7, -26, 0, -23, -7, -13, -12, -0, -14, 13, -12, 23, -7)
+
+[node name="candy" parent="ground/piece_start/tree1" instance=ExtResource("candy")]
+position = Vector2(80, 55)
+place = 1
+body_offset = Vector2(-110, -193)
+
+[node name="candy" parent="ground/piece_start/jelly_pink1" instance=ExtResource("candy")]
+place = 2
+radius = 110.0
+body_offset = Vector2(0, -112)
+
+[node name="candy" parent="ground/piece_pudding/jelly_yellow1" instance=ExtResource("candy")]
+place = 2
+radius = 110.0
+body_offset = Vector2(0, -112)
+
+[node name="candy" parent="ground/piece_grove/tree2" instance=ExtResource("candy")]
+position = Vector2(60, 75)
+place = 1
+body_offset = Vector2(-90, -213)
+
+[node name="candy" parent="ground/piece_grove/tree3" instance=ExtResource("candy")]
+position = Vector2(80, 30)
+place = 1
+body_offset = Vector2(-110, -168)
+
+[node name="candy" parent="ground/piece_mountain/jelly_pink1" instance=ExtResource("candy")]
+place = 2
+radius = 110.0
+body_offset = Vector2(0, -112)
+
+[node name="candy" parent="ground/piece_lake/tree1" instance=ExtResource("candy")]
+position = Vector2(-85, 45)
+place = 1
+body_offset = Vector2(55, -183)
+
+[node name="candy" parent="ground/piece_beach/straw1" instance=ExtResource("candy")]
+z_index = -4
+position = Vector2(-650, 151)
+scale = Vector2(1.3, 1.3)
+place = 3
+radius = 90.0
+body_offset = Vector2(0, 0)
+
+[node name="candy" parent="ground/piece_peak/straw1" instance=ExtResource("candy")]
+z_index = -4
+position = Vector2(-655, -363)
+scale = Vector2(1.3, 1.3)
+place = 3
+radius = 90.0
+body_offset = Vector2(0, 0)
+
+[node name="candy" parent="ground/piece_door/jelly_purple1" instance=ExtResource("candy")]
+place = 2
+radius = 110.0
+body_offset = Vector2(0, -112)
+
+[node name="candy" parent="ground/piece_door/straw1" instance=ExtResource("candy")]
+z_index = -4
+position = Vector2(-399, 409)
+scale = Vector2(1.3, 1.3)
+place = 3
+radius = 90.0
+body_offset = Vector2(0, 0)
+
+[node name="candy" parent="ground/secret_island/tree1" instance=ExtResource("candy")]
+position = Vector2(80, 60)
+place = 1
+body_offset = Vector2(-110, -198)
+
 [node name="start_point" parent="." index="3"]
 position = Vector2(440, 1440)
 
+[editable path="ground/piece_beach/straw1"]
+[editable path="ground/piece_peak/straw1"]
+[editable path="ground/piece_door/straw1"]

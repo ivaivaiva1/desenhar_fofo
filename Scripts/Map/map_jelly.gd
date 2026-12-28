@@ -21,7 +21,8 @@ func update_toy(map: WorldMap) -> void:
 		has_bounced = false
 		return
 	if has_bounced or !has_point(map.bob.global_position): return
-	bounce(map, map.bob.path[-1])
+	var destination := map.bob.path[-1]
+	bounce(map, global_position if has_point(destination) else destination)
 
 
 ## Ninguém fica parado em cima de uma gelatina.

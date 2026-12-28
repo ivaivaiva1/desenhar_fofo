@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Map/map_tunnel.gd" id="1"]
+
+[node name="map_tunnel" type="Node2D"]
+script = ExtResource("1")
+click_area = Rect2(0, 0, 0, 0)
+
+[node name="pit" type="Node2D" parent="."]
+z_index = -1
+
+[node name="rim" type="Polygon2D" parent="pit"]
+color = Color(1, 1, 1, 0.85)
+polygon = PackedVector2Array(74, 0, 72, 10, 67, 20, 58, 29, 46, 36, 32, 41, 16, 45, 0, 46, -16, 45, -32, 41, -46, 36, -58, 29, -67, 20, -72, 10, -74, 0, -72, -10, -67, -20, -58, -29, -46, -36, -32, -41, -16, -45, -0, -46, 16, -45, 32, -41, 46, -36, 58, -29, 67, -20, 72, -10)
+
+[node name="dark" type="Polygon2D" parent="pit"]
+color = Color(0.16, 0.08, 0.14, 1)
+polygon = PackedVector2Array(62, 0, 60, 8, 56, 16, 48, 23, 39, 29, 27, 33, 14, 36, 0, 37, -14, 36, -27, 33, -39, 29, -48, 23, -56, 16, -60, 8, -62, 0, -60, -8, -56, -16, -48, -23, -39, -29, -27, -33, -14, -36, -0, -37, 14, -36, 27, -33, 39, -29, 48, -23, 56, -16, 60, -8)
+
+[node name="depth" type="Polygon2D" parent="pit"]
+color = Color(0.07, 0.03, 0.07, 1)
+polygon = PackedVector2Array(48, 9, 47, 14, 43, 19, 38, 24, 30, 28, 21, 31, 11, 32, 0, 33, -11, 32, -21, 31, -30, 28, -38, 24, -43, 19, -47, 14, -48, 9, -47, 4, -43, -1, -38, -6, -30, -10, -21, -13, -11, -14, -0, -15, 11, -14, 21, -13, 30, -10, 38, -6, 43, -1, 47, 4)
+

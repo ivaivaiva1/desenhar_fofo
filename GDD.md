@@ -1,6 +1,6 @@
 # Desenhar Fofo: documento de design (GDD)
 
-*Nome provisório. Versão 3, 28/12/2026: o mapa dos doces cresce com as estrelas.*
+*Nome provisório. Versão 6, 28/12/2026: os doces do mapa são metade e fazem parte do mundo.*
 
 Este documento guarda a ideia do jogo para que ninguém se perca dela, nem o Claude. Antes de mudar uma mecânica ou criar uma fase, confira aqui.
 
@@ -149,7 +149,7 @@ Total de estrelas para cada pedaço dos doces [Interpretação, para ajustar tes
 | 0 | Ilha inicial, com a fase 1 |
 | 2 | Fase 2 |
 | 5 | Fase 3 |
-| 8 | Fase 4, a montanha e o buraco secreto |
+| 8 | Fase 4, a montanha e, escondido, o buraco secreto |
 | 11 | Lago de chocolate, fase 5 e barraquinha |
 | 14 | Fase 6 e o primeiro canudo |
 | 17 | Fase 7 e o segundo canudo |
@@ -157,13 +157,35 @@ Total de estrelas para cada pedaço dos doces [Interpretação, para ajustar tes
 
 ### O mapa como brinquedo
 
-**[Definido]** Passear pelo mapa já deve ser divertido. Comida espalhada pelo chão foi descartada.
+**[Definido]** Passear pelo mapa já deve ser divertido.
 
 - **Gelatina:** o Bob bate e quica por cima. Se cair num buraco, entra na fase.
 - **Árvore:** balança e derruba marshmallows quando o Bob passa perto.
 - **Lago de chocolate:** o Bob atravessa devagar, meio afundado, e sai melado. Se parar no meio, afunda e volta para a margem.
 - **Canudos:** atalhos que levam o Bob de uma ilha a outra, nos dois sentidos.
-- **Montanha:** esconde um **buraco secreto**, com a bandeira "?". Ela fica transparente quando o Bob passa por trás.
+- **Montanhas:** ficam transparentes quando o Bob passa por trás.
+
+### Doces do mapa
+
+- **[Definido]** Há **doces coletáveis pelo mundo todo**. Ao pegar todos, **aparece uma estrela no mapa** para o jogador pegar.
+- **[Definido]** Alguns doces ficam soltos, mas a maioria **faz parte do mundo**: em árvores, em cima de gelatinas, nos canudos, atrás de montanha e na ilha secreta.
+- **[No projeto]** São 18 doces, e doce pego fica salvo e não volta:
+  - **5 pendurados em árvores**, um deles na ilha secreta. O Bob esbarra na árvore, o doce cai e aí dá para comer.
+  - **4 em cima de gelatinas.** Só dá para pegar quicando.
+  - **3 nos canudos**, um em cada. O Bob pega passando por dentro.
+  - **1 escondido atrás da montanha** perto da fase 7.
+  - **1 no meio do lago de chocolate** e **4 soltos** no chão.
+- **[No projeto]** Os doces ficam nos pedaços que abrem com estrelas. Por isso, a estrela só dá para ganhar com o mapa todo aberto e depois de achar a ilha secreta.
+- **[No projeto]** O contador mostra só quantos doces já foram pegos. O total entregaria que ainda há mapa para abrir.
+- **[No projeto]** A estrela aparece na ilha inicial, com a câmera mostrando, e soma 1 no total.
+- Para pôr mais doces, colocar `Scenes/Map/map_candy.tscn` dentro de um pedaço do `Map.tscn`, ou dentro de uma árvore, gelatina ou canudo, e escolher o `place` no Inspector. O jogo conta sozinho.
+
+### O buraco e a ilha secreta
+
+- **[Definido]** Há um **buraco secreto sem nenhum indicativo** de que está ali.
+- **[Definido]** Ele leva a uma **ilha secreta, longe das outras**, e a fase secreta fica nela.
+- **[No projeto]** Nos doces, o buraco fica atrás da montanha perto da fase 4. A ilha tem outra cor de chão e de mar, e o buraco sem bandeira traz o Bob de volta.
+- **[No projeto]** O Bob só vê o buraco quando já está atrás da montanha. As duas montanhas do mapa ficam transparentes, então isso não entrega o segredo.
 
 ### Como as fases ficam nas pastas
 
@@ -182,6 +204,7 @@ Levels/
 - **Fase nova:** criar a pasta `Level 9` e colocar um `Scenes/Map/level_hole.tscn` num pedaço do `Map.tscn`, com `level` = 9.
 - **Mundo novo:** criar a pasta com um `Map.tscn` e adicionar o mundo em `current_level.gd` e em `level_library.gd` (pasta e estrelas para abrir).
 - **Mudar o mapa dos doces:** cada pedaço é um nó `piece_...` dentro de `ground`, com `stars_needed`. O Bob anda sobre os polígonos de `land`. Dá para mover tudo no editor.
+- **Lugar longe do mapa:** um `MapPiece` com `camera_area` preenchida, ligado por dois `map_tunnel.tscn`, um em cada ponta.
 - **Ver o mapa crescer sem jogar:** rodando pelo editor, a tecla **E** no mapa dá uma estrela de teste, que não é salva.
 - **Testar uma parte direto:** em `level_manager.tscn`, escolher mundo, fase e parte no nó `load_level` e rodar a cena com F6.
 - **Ganhar todas as estrelas de uma fase:** rodando pelo editor, clicar no botão **TESTE: estrelas** dentro da fase. Essas estrelas ficam salvas.
@@ -189,7 +212,7 @@ Levels/
 
 ### Conta das estrelas [Definido, números iniciais]
 
-Por mundo: 7 fases x 5 estrelas = 35, mais até 10 do minigame = **45 estrelas**. Nos 4 mundos: 180.
+Por mundo: 7 fases x 5 estrelas = 35, mais até 10 do minigame = **45 estrelas**. Nos 4 mundos: 180. A estrela dos doces do mapa entra como um extra de 1 por mundo.
 
 | Para abrir | Estrelas a mais | Total acumulado | Disponíveis só com fases | Disponíveis com minigames |
 |---|---|---|---|---|

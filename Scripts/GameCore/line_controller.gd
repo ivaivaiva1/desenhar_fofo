@@ -9,6 +9,11 @@ class_name LineController
 var current_line: Line
 var is_drawing: bool = false
 
+## Tamanho da borracha, em pixels do centro até a borda.
+@export var eraser_radius: float = 10.5
+var is_erasing: bool = false
+var last_eraser_pos: Vector2
+
 signal line_started(line: Line)
 signal point_added(line: Line, point: Vector2)
 signal line_finished(line: Line)
@@ -21,6 +26,51 @@ func _ready():
 	point_added.connect(line_rendering._on_point_added)
 	line_finished.connect(line_rendering._on_line_finished)
 	line_finished.connect(line_collider.add_line)
+
+
+# A borracha usa _input, e não a draw_area, para perceber o botão sendo solto em qualquer lugar.
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.pressed:
+			start_erasing(_event_position(event))
+		else:
+			stop_erasing()
+	elif event is InputEventMouseMotion and is_erasing:
+		# O botão pode ter sido solto com o jogo fora de foco.
+		if event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+			erase_to(_event_position(event))
+		else:
+			stop_erasing()
+
+
+func _event_position(event: InputEventMouse) -> Vector2:
+	return to_global((make_input_local(event) as InputEventMouse).position)
+
+
+func start_erasing(pos: Vector2):
+	if level_manager.current_state == level_manager.GAME_STATE.ROLLING:
+		return
+	
+	finish_line()
+	is_erasing = true
+	last_eraser_pos = pos
+	erase_to(pos)
+
+
+func erase_to(pos: Vector2):
+	line_rendering.erase(last_eraser_pos, pos, eraser_radius)
+	line_rendering.show_eraser(pos, eraser_radius)
+	last_eraser_pos = pos
+
+
+# A colisão só importa quando o Bob rola, então ela é refeita uma vez, ao soltar a borracha.
+func stop_erasing():
+	if !is_erasing:
+		return
+	
+	is_erasing = false
+	line_rendering.hide_eraser()
+	line_collider.sync(line_rendering.lines)
 
 
 func _on_draw_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -107,6 +157,9 @@ func can_draw_at(point: Vector2) -> bool:
 
 
 func start_line():
+	if is_erasing:
+		return
+	
 	var mouse_pos := get_global_mouse_position()
 	
 	if !can_draw_at(mouse_pos):

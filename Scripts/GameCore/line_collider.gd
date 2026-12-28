@@ -22,6 +22,17 @@ func remove_line(line: Line):
 	bodies.remove_at(index)
 
 
+## Deixa a colisão igual às linhas que estão na tela, refazendo só as que mudaram.
+func sync(visible_lines: Array[Line]):
+	for line in lines.duplicate():
+		if !visible_lines.has(line):
+			remove_line(line)
+	
+	for line in visible_lines:
+		if !lines.has(line):
+			add_line(line)
+
+
 func clear():
 	for body in bodies:
 		body.queue_free()

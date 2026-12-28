@@ -65,6 +65,7 @@ func start_drawning():
 func start_rolling():
 	if current_state == GAME_STATE.ROLLING: return
 	line_controller.finish_line()
+	line_controller.stop_erasing()
 	current_state = GAME_STATE.ROLLING
 	if !load_level.level_instance.little_bobs:
 		spawn_bob()

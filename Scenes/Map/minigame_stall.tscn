@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" uid="uid://cvngtcdy0lodq" path="res://Fonts/Super Mario Bros. NES.ttf" id="font"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(230, 70)
+
+[node name="minigame_stall" type="StaticBody2D"]
+
+[node name="shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.22)
+polygon = PackedVector2Array(140, 0, 136, 10, 126, 19, 109, 27, 87, 34, 61, 40, 31, 43, 0, 44, -31, 43, -61, 40, -87, 34, -109, 27, -126, 19, -136, 10, -140, 0, -136, -10, -126, -19, -109, -27, -87, -34, -61, -40, -31, -43, -0, -44, 31, -43, 61, -40, 87, -34, 109, -27, 126, -19, 136, -10)
+
+[node name="back" type="Polygon2D" parent="."]
+color = Color(0.45, 0.24, 0.35, 1)
+polygon = PackedVector2Array(-100, -150, 100, -150, 100, 0, -100, 0)
+
+[node name="counter" type="Polygon2D" parent="."]
+color = Color(0.98, 0.83, 0.55, 1)
+polygon = PackedVector2Array(-115, -62, 115, -62, 115, 18, -115, 18)
+
+[node name="awning1" type="Polygon2D" parent="."]
+color = Color(0.91, 0.2, 0.31, 1)
+polygon = PackedVector2Array(-125, -215, -75, -215, -70, -140, -100, -122, -135, -140)
+
+[node name="awning2" type="Polygon2D" parent="."]
+color = Color(1, 0.97, 0.94, 1)
+polygon = PackedVector2Array(-75, -215, -25, -215, -20, -140, -50, -122, -80, -140)
+
+[node name="awning3" type="Polygon2D" parent="."]
+color = Color(0.91, 0.2, 0.31, 1)
+polygon = PackedVector2Array(-25, -215, 25, -215, 30, -140, 0, -122, -30, -140)
+
+[node name="awning4" type="Polygon2D" parent="."]
+color = Color(1, 0.97, 0.94, 1)
+polygon = PackedVector2Array(25, -215, 75, -215, 80, -140, 50, -122, 20, -140)
+
+[node name="awning5" type="Polygon2D" parent="."]
+color = Color(0.91, 0.2, 0.31, 1)
+polygon = PackedVector2Array(75, -215, 125, -215, 135, -140, 100, -122, 70, -140)
+
+[node name="question_label" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = -50.0
+offset_top = -60.0
+offset_right = 50.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.35686275, 0.16470589, 0.3019608, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 48
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("shape")

@@ -29,6 +29,13 @@ func play_instant(music_data: Dictionary, delay: float = 0.0) -> void:
 	current_playing_music = music_data["stream"]
 
 
+# continua a musica que ja esta tocando, ou comeca se for outra
+func keep_playing(music_data: Dictionary) -> void:
+	if current_player != null and current_playing_music == music_data["stream"]: return
+	if current_player != null: current_player.queue_free()
+	play_instant(music_data)
+
+
 # toca musica com fade-in - delay opcional
 func play_with_fade_in(music_data: Dictionary, fade_time: float = 1.5, delay: float = 0.0) -> void:
 	if delay > 0.0:

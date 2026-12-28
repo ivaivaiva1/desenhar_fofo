@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Map/world_map.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://Scenes/Map/level_hole.tscn" id="hole"]
+[ext_resource type="PackedScene" path="res://Scenes/Map/world_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://Scenes/Map/minigame_stall.tscn" id="stall"]
+[ext_resource type="Texture2D" uid="uid://hcaex61xyblt" path="res://Sprites/Space/pixelart_starfields/pixelart_starfield.png" id="sky"]
+[ext_resource type="Texture2D" uid="uid://5mfvkl4h2uh4" path="res://Sprites/Space/pizza4x.png" id="pizza"]
+
+[node name="space_map" node_paths=PackedStringArray("island") instance=ExtResource("base")]
+world = 2
+island = NodePath("scenery/island")
+
+[node name="stars" type="Sprite2D" parent="scenery"]
+texture_repeat = 2
+centered = false
+position = Vector2(-200, -200)
+scale = Vector2(2, 2)
+texture = ExtResource("sky")
+region_enabled = true
+region_rect = Rect2(0, 0, 1660, 1040)
+
+[node name="shore" type="Polygon2D" parent="scenery"]
+color = Color(0.2, 0.18, 0.32, 1)
+polygon = PackedVector2Array(286, 780, 304, 660, 346, 560, 414, 480, 506, 420, 624, 380, 749, 354, 883, 343, 1025, 346, 1175, 364, 1325, 371, 1475, 369, 1625, 356, 1775, 334, 1920, 329, 2060, 341, 2195, 371, 2325, 419, 2429, 484, 2506, 566, 2558, 666, 2582, 784, 2589, 897, 2576, 1006, 2545, 1110, 2495, 1210, 2419, 1290, 2316, 1350, 2188, 1390, 2032, 1410, 1882, 1419, 1736, 1416, 1594, 1402, 1456, 1378, 1319, 1366, 1181, 1367, 1044, 1381, 906, 1409, 782, 1420, 671, 1415, 572, 1394, 488, 1356, 418, 1307, 362, 1246, 322, 1172, 298, 1088, 283, 994, 279, 891)
+
+[node name="island" type="Polygon2D" parent="scenery"]
+color = Color(0.62, 0.6, 0.76, 1)
+polygon = PackedVector2Array(286, 720, 304, 600, 346, 500, 414, 420, 506, 360, 624, 320, 749, 294, 883, 283, 1025, 286, 1175, 304, 1325, 311, 1475, 309, 1625, 296, 1775, 274, 1920, 269, 2060, 281, 2195, 311, 2325, 359, 2429, 424, 2506, 506, 2558, 606, 2582, 724, 2589, 837, 2576, 946, 2545, 1050, 2495, 1150, 2419, 1230, 2316, 1290, 2188, 1330, 2032, 1350, 1882, 1359, 1736, 1356, 1594, 1342, 1456, 1318, 1319, 1306, 1181, 1307, 1044, 1321, 906, 1349, 782, 1360, 671, 1355, 572, 1334, 488, 1296, 418, 1247, 362, 1186, 322, 1112, 298, 1028, 283, 934, 279, 831)
+
+[node name="trail1" type="Line2D" parent="scenery"]
+points = PackedVector2Array(560, 700, 560, 705, 560, 714, 560, 728, 560, 747, 560, 770, 560, 798, 560, 831, 560, 869, 567, 901, 581, 929, 601, 951, 629, 969, 663, 981, 704, 989, 752, 991, 808, 989, 857, 983, 900, 974, 937, 962, 968, 948, 993, 929, 1013, 908, 1026, 884, 1034, 856, 1043, 830, 1054, 805, 1068, 781, 1082, 759, 1099, 738, 1118, 718, 1139, 699, 1161, 681, 1185, 667, 1209, 656, 1234, 648, 1261, 642, 1288, 641, 1316, 642, 1345, 646, 1375, 654, 1405, 664, 1434, 676, 1463, 691, 1492, 709, 1520, 729, 1548, 751, 1576, 776, 1604, 804, 1632, 827, 1661, 847, 1690, 862, 1720, 873, 1751, 880, 1782, 883, 1814, 882, 1846, 878, 1878, 869, 1908, 858, 1937, 844, 1965, 826, 1992, 806, 2018, 782, 2043, 755, 2067, 725, 2088, 699, 2105, 676, 2120, 658, 2132, 642, 2141, 631, 2147, 624, 2150, 620)
+width = 84.0
+default_color = Color(0.75, 0.73, 0.88, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="trail2" type="Line2D" parent="scenery"]
+points = PackedVector2Array(1700, 900, 1703, 902, 1709, 908, 1719, 915, 1731, 925, 1747, 938, 1766, 952, 1788, 970, 1812, 990, 1838, 1010, 1864, 1029, 1890, 1048, 1917, 1067, 1945, 1085, 1972, 1103, 2001, 1121, 2029, 1139, 2055, 1154, 2076, 1167, 2094, 1178, 2108, 1187, 2119, 1193, 2126, 1198, 2130, 1200)
+width = 84.0
+default_color = Color(0.75, 0.73, 0.88, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="crater1" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(2494, 684, 2492, 689, 2488, 693, 2480, 696, 2472, 697, 2464, 696, 2456, 693, 2452, 689, 2450, 684, 2452, 679, 2456, 675, 2464, 672, 2472, 671, 2480, 672, 2488, 675, 2492, 679)
+
+[node name="crater2" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(2280, 1030, 2277, 1038, 2270, 1045, 2258, 1049, 2245, 1051, 2232, 1049, 2220, 1045, 2213, 1038, 2210, 1030, 2213, 1022, 2220, 1015, 2232, 1011, 2245, 1009, 2258, 1011, 2270, 1015, 2277, 1022)
+
+[node name="crater3" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(2022, 376, 2020, 383, 2014, 388, 2004, 392, 1993, 393, 1982, 392, 1972, 388, 1966, 383, 1964, 376, 1966, 369, 1972, 364, 1982, 360, 1993, 359, 2004, 360, 2014, 364, 2020, 369)
+
+[node name="crater4" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1393, 929, 1389, 940, 1380, 949, 1365, 954, 1347, 957, 1329, 954, 1314, 949, 1305, 940, 1301, 929, 1305, 918, 1314, 909, 1329, 904, 1347, 901, 1365, 904, 1380, 909, 1389, 918)
+
+[node name="crater5" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1720, 470, 1718, 477, 1711, 483, 1701, 487, 1689, 489, 1677, 487, 1667, 483, 1660, 477, 1658, 470, 1660, 463, 1667, 457, 1677, 453, 1689, 451, 1701, 453, 1711, 457, 1718, 463)
+
+[node name="crater6" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1612, 512, 1611, 516, 1607, 520, 1601, 522, 1594, 523, 1587, 522, 1581, 520, 1577, 516, 1576, 512, 1577, 508, 1581, 504, 1587, 502, 1594, 501, 1601, 502, 1607, 504, 1611, 508)
+
+[node name="crater7" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1658, 1275, 1655, 1284, 1647, 1291, 1635, 1296, 1620, 1298, 1605, 1296, 1593, 1291, 1585, 1284, 1582, 1275, 1585, 1266, 1593, 1259, 1605, 1254, 1620, 1252, 1635, 1254, 1647, 1259, 1655, 1266)
+
+[node name="crater8" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(2358, 811, 2357, 815, 2353, 819, 2347, 821, 2340, 822, 2333, 821, 2327, 819, 2323, 815, 2322, 811, 2323, 807, 2327, 803, 2333, 801, 2340, 800, 2347, 801, 2353, 803, 2357, 807)
+
+[node name="crater9" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1159, 446, 1156, 454, 1148, 462, 1136, 467, 1122, 468, 1108, 467, 1096, 462, 1088, 454, 1085, 446, 1088, 438, 1096, 430, 1108, 425, 1122, 424, 1136, 425, 1148, 430, 1156, 438)
+
+[node name="crater10" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(2287, 596, 2285, 603, 2279, 608, 2269, 612, 2258, 613, 2247, 612, 2237, 608, 2231, 603, 2229, 596, 2231, 589, 2237, 584, 2247, 580, 2258, 579, 2269, 580, 2279, 584, 2285, 589)
+
+[node name="crater11" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1562, 1095, 1559, 1104, 1550, 1112, 1537, 1118, 1521, 1120, 1505, 1118, 1492, 1112, 1483, 1104, 1480, 1095, 1483, 1086, 1492, 1078, 1505, 1072, 1521, 1070, 1537, 1072, 1550, 1078, 1559, 1086)
+
+[node name="crater12" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(481, 654, 478, 664, 469, 672, 455, 677, 439, 679, 423, 677, 409, 672, 400, 664, 397, 654, 400, 644, 409, 636, 423, 631, 439, 629, 455, 631, 469, 636, 478, 644)
+
+[node name="crater13" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(2370, 430, 2366, 441, 2356, 450, 2340, 457, 2322, 459, 2304, 457, 2288, 450, 2278, 441, 2274, 430, 2278, 419, 2288, 410, 2304, 403, 2322, 401, 2340, 403, 2356, 410, 2366, 419)
+
+[node name="crater14" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(2435, 911, 2431, 923, 2420, 933, 2404, 939, 2384, 942, 2364, 939, 2348, 933, 2337, 923, 2333, 911, 2337, 899, 2348, 889, 2364, 883, 2384, 880, 2404, 883, 2420, 889, 2431, 899)
+
+[node name="crater15" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1647, 658, 1645, 665, 1639, 670, 1629, 674, 1618, 675, 1607, 674, 1597, 670, 1591, 665, 1589, 658, 1591, 651, 1597, 646, 1607, 642, 1618, 641, 1629, 642, 1639, 646, 1645, 651)
+
+[node name="crater16" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1472, 978, 1469, 988, 1460, 996, 1446, 1001, 1430, 1003, 1414, 1001, 1400, 996, 1391, 988, 1388, 978, 1391, 968, 1400, 960, 1414, 955, 1430, 953, 1446, 955, 1460, 960, 1469, 968)
+
+[node name="crater17" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(2006, 957, 2004, 964, 1998, 969, 1988, 973, 1977, 974, 1966, 973, 1956, 969, 1950, 964, 1948, 957, 1950, 950, 1956, 945, 1966, 941, 1977, 940, 1988, 941, 1998, 945, 2004, 950)
+
+[node name="crater18" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1396, 872, 1392, 883, 1382, 892, 1366, 899, 1348, 901, 1330, 899, 1314, 892, 1304, 883, 1300, 872, 1304, 861, 1314, 852, 1330, 845, 1348, 843, 1366, 845, 1382, 852, 1392, 861)
+
+[node name="crater19" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1403, 888, 1401, 894, 1396, 898, 1388, 901, 1379, 902, 1370, 901, 1362, 898, 1357, 894, 1355, 888, 1357, 882, 1362, 878, 1370, 875, 1379, 874, 1388, 875, 1396, 878, 1401, 882)
+
+[node name="crater20" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1607, 477, 1605, 483, 1599, 488, 1591, 491, 1581, 493, 1571, 491, 1563, 488, 1557, 483, 1555, 477, 1557, 471, 1563, 466, 1571, 463, 1581, 461, 1591, 463, 1599, 466, 1605, 471)
+
+[node name="crater21" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(709, 733, 707, 740, 700, 747, 689, 751, 677, 752, 665, 751, 654, 747, 647, 740, 645, 733, 647, 726, 654, 719, 665, 715, 677, 714, 689, 715, 700, 719, 707, 726)
+
+[node name="crater22" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1323, 495, 1321, 500, 1316, 505, 1309, 508, 1300, 509, 1291, 508, 1284, 505, 1279, 500, 1277, 495, 1279, 490, 1284, 485, 1291, 482, 1300, 481, 1309, 482, 1316, 485, 1321, 490)
+
+[node name="crater23" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(944, 455, 942, 461, 936, 466, 927, 470, 917, 471, 907, 470, 898, 466, 892, 461, 890, 455, 892, 449, 898, 444, 907, 440, 917, 439, 927, 440, 936, 444, 942, 449)
+
+[node name="crater24" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(440, 670, 438, 677, 432, 682, 422, 686, 411, 687, 400, 686, 390, 682, 384, 677, 382, 670, 384, 663, 390, 658, 400, 654, 411, 653, 422, 654, 432, 658, 438, 663)
+
+[node name="crater25" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1412, 371, 1409, 379, 1401, 386, 1390, 391, 1376, 393, 1362, 391, 1351, 386, 1343, 379, 1340, 371, 1343, 363, 1351, 356, 1362, 351, 1376, 349, 1390, 351, 1401, 356, 1409, 363)
+
+[node name="crater26" type="Polygon2D" parent="scenery"]
+color = Color(0.52, 0.5, 0.67, 1)
+polygon = PackedVector2Array(1670, 1046, 1668, 1052, 1662, 1057, 1654, 1060, 1644, 1062, 1634, 1060, 1626, 1057, 1620, 1052, 1618, 1046, 1620, 1040, 1626, 1035, 1634, 1032, 1644, 1030, 1654, 1032, 1662, 1035, 1668, 1040)
+
+[node name="pizza1" type="StaticBody2D" parent="ground"]
+position = Vector2(860, 520)
+
+[node name="shadow" type="Polygon2D" parent="ground/pizza1"]
+color = Color(0, 0, 0, 0.2)
+polygon = PackedVector2Array(66, 0, 63, 9, 53, 17, 39, 23, 20, 27, 0, 29, -20, 27, -39, 23, -53, 17, -63, 9, -66, 0, -63, -9, -53, -17, -39, -23, -20, -27, -0, -29, 20, -27, 39, -23, 53, -17, 63, -9)
+
+[node name="Sprite2D" type="Sprite2D" parent="ground/pizza1"]
+position = Vector2(0, -70)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("pizza")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ground/pizza1"]
+polygon = PackedVector2Array(60, 0, 52, 12, 30, 21, 0, 24, -30, 21, -52, 12, -60, 0, -52, -12, -30, -21, -0, -24, 30, -21, 52, -12)
+
+[node name="pizza2" type="StaticBody2D" parent="ground"]
+position = Vector2(1500, 1130)
+
+[node name="shadow" type="Polygon2D" parent="ground/pizza2"]
+color = Color(0, 0, 0, 0.2)
+polygon = PackedVector2Array(73, 0, 69, 10, 59, 18, 43, 25, 22, 30, 0, 31, -22, 30, -43, 25, -59, 18, -69, 10, -73, 0, -69, -10, -59, -18, -43, -25, -22, -30, -0, -31, 22, -30, 43, -25, 59, -18, 69, -10)
+
+[node name="Sprite2D" type="Sprite2D" parent="ground/pizza2"]
+position = Vector2(0, -79)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("pizza")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ground/pizza2"]
+polygon = PackedVector2Array(66, 0, 57, 13, 33, 23, 0, 26, -33, 23, -57, 13, -66, 0, -57, -13, -33, -23, -0, -26, 33, -23, 57, -13)
+
+[node name="pizza3" type="StaticBody2D" parent="ground"]
+position = Vector2(1760, 460)
+
+[node name="shadow" type="Polygon2D" parent="ground/pizza3"]
+color = Color(0, 0, 0, 0.2)
+polygon = PackedVector2Array(57, 0, 54, 8, 46, 16, 34, 21, 18, 25, 0, 26, -18, 25, -34, 21, -46, 16, -54, 8, -57, 0, -54, -8, -46, -16, -34, -21, -18, -25, -0, -26, 18, -25, 34, -21, 46, -16, 54, -8)
+
+[node name="Sprite2D" type="Sprite2D" parent="ground/pizza3"]
+position = Vector2(0, -62)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("pizza")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ground/pizza3"]
+polygon = PackedVector2Array(52, 0, 45, 11, 26, 19, 0, 22, -26, 19, -45, 11, -52, 0, -45, -11, -26, -19, -0, -22, 26, -19, 45, -11)
+
+[node name="pizza4" type="StaticBody2D" parent="ground"]
+position = Vector2(2420, 860)
+
+[node name="shadow" type="Polygon2D" parent="ground/pizza4"]
+color = Color(0, 0, 0, 0.2)
+polygon = PackedVector2Array(62, 0, 59, 9, 50, 17, 36, 23, 19, 27, 0, 29, -19, 27, -36, 23, -50, 17, -59, 9, -62, 0, -59, -9, -50, -17, -36, -23, -19, -27, -0, -29, 19, -27, 36, -23, 50, -17, 59, -9)
+
+[node name="Sprite2D" type="Sprite2D" parent="ground/pizza4"]
+position = Vector2(0, -66)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("pizza")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ground/pizza4"]
+polygon = PackedVector2Array(56, 0, 48, 12, 28, 21, 0, 24, -28, 21, -48, 12, -56, 0, -48, -12, -28, -21, -0, -24, 28, -21, 48, -12)
+
+[node name="Level 1" parent="ground" instance=ExtResource("hole")]
+position = Vector2(1000, 980)
+level = 1
+
+[node name="Level 2" parent="ground" instance=ExtResource("hole")]
+position = Vector2(1240, 620)
+level = 2
+
+[node name="Level 3" parent="ground" instance=ExtResource("hole")]
+position = Vector2(1700, 900)
+level = 3
+
+[node name="Level 4" parent="ground" instance=ExtResource("hole")]
+position = Vector2(2150, 620)
+level = 4
+
+[node name="gate_candy" parent="ground" instance=ExtResource("gate")]
+position = Vector2(560, 700)
+target_world = 1
+
+[node name="minigame_stall" parent="ground" instance=ExtResource("stall")]
+position = Vector2(2130, 1130)
+
+[node name="start_point" parent="." index="3"]
+position = Vector2(560, 1000)
+

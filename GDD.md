@@ -1,6 +1,6 @@
 # Desenhar Fofo: documento de design (GDD)
 
-*Nome provisório. Versão 1, 28/12/2026.*
+*Nome provisório. Versão 3, 28/12/2026: o mapa dos doces cresce com as estrelas.*
 
 Este documento guarda a ideia do jogo para que ninguém se perca dela, nem o Claude. Antes de mudar uma mecânica ou criar uma fase, confira aqui.
 
@@ -52,7 +52,7 @@ Portanto, não propor barra de tinta nem limite de linhas no jogo principal.
 - Encostar na cama antes de comer tudo não termina a fase.
 - Não há vidas, tempo limite nem pontuação.
 - Não dá para desenhar linhas enquanto o Bob rola.
-- As linhas somem ao passar de fase.
+- As linhas somem ao passar de parte.
 
 ### Controles atuais [No projeto]
 
@@ -62,7 +62,9 @@ Portanto, não propor barra de tinta nem limite de linhas no jogo principal.
 | Borracha: apaga só o pedaço onde passa | Segurar o botão direito do mouse, só ao desenhar |
 | Soltar ou parar o Bob | Espaço |
 | Apagar todas as linhas | Esc, só ao desenhar |
-| Pular a fase | M, só com o Bob rolando (pode virar a base do pular etapa) |
+| Pular a parte, sem ganhar a estrela | M |
+| Voltar para o mapa | H |
+| Andar no mapa | Clicar onde o Bob deve ir, ou segurar para ele seguir o mouse |
 
 A imagem `fase.png` mostra também ícones de casa, lixeira, desfazer e play. O desfazer ainda não funciona.
 
@@ -111,15 +113,79 @@ Se o pudim, o papagaio e o palhaço saírem do espaço, o espaço fica sem nenhu
 
 ### Estrutura e progressão [Definido]
 
-Ainda não existe no projeto. É assim que o jogo deve ficar:
-
 - Cada mundo tem **várias fases** (a conta atual usa 7).
-- Cada fase é um **compilado de 5 fases menores em sequência**. Aqui elas se chamam "etapas", um nome provisório só para não confundir.
+- Cada fase é um **compilado de 5 fases menores em sequência**. No projeto elas se chamam **partes** (Part); neste documento, "etapa" é a mesma coisa.
 - Cada fase é **focada em mecânicas específicas**.
 - Cada etapa completada dá **1 estrela**, então a fase inteira vale 5.
 - O jogador **pode pular etapas** se quiser.
 - **[Interpretação]** Etapa pulada não dá estrela, e o jogador pode voltar depois para ganhá-la.
+- **[Interpretação]** Ao entrar numa fase, o jogador começa na primeira parte sem estrela, e as que já têm estrela são puladas. Com a fase completa, joga todas de novo.
+- **[Definido]** O mapa começa pequeno e as fases vão aparecendo conforme o jogador ganha estrelas. Veja "O mapa que cresce".
 - Com **X estrelas**, o jogador passa para o próximo mundo. Os valores estão na conta abaixo.
+
+### O mapa (menu principal)
+
+- **[Definido]** O menu é um mapa **visto de cima**. As referências são o **Cuphead** e o **Super Mario 3D World**, do Wii U. O jogador clica e o Bob **vai rolando** até lá.
+- **[Interpretação]** Como no Mario 3D World, o Bob anda livre pela ilha, sem ficar preso ao caminho desenhado.
+- **[Definido]** As fases são **buracos no chão, como no golfe**. O Bob entra na fase caindo no buraco.
+- **[Interpretação]** O Bob só cai se parar no buraco. Passando rápido por cima, ele segue.
+- **[Interpretação]** Cada mundo tem o próprio mapa. Uma porta leva ao mundo seguinte.
+- **[No projeto]** A bandeira tem o número da fase e fica dourada com todas as estrelas. Embaixo do buraco há uma estrela por parte.
+- **[No projeto]** A barraquinha de minigame aparece no mapa com um "?", ainda sem função.
+- **[No projeto]** A arte do mapa é provisória: formas simples e desenhos que já existiam.
+
+### O mapa que cresce
+
+- **[Definido]** O mapa **começa bem limitado** e vai abrindo com as estrelas.
+- **[Definido]** O jogo **não avisa** o que muda nem com quantas estrelas.
+- **[No projeto]** Ao voltar de uma fase, a câmera mostra o pedaço novo crescendo.
+- **[No projeto]** A porta do espaço só aparece com 22 estrelas, então ela não entrega o número antes.
+- **[Definido]** Por enquanto, só o mapa dos doces é assim. O do espaço fica para depois.
+
+Total de estrelas para cada pedaço dos doces [Interpretação, para ajustar testando]:
+
+| Estrelas | O que aparece |
+|---|---|
+| 0 | Ilha inicial, com a fase 1 |
+| 2 | Fase 2 |
+| 5 | Fase 3 |
+| 8 | Fase 4, a montanha e o buraco secreto |
+| 11 | Lago de chocolate, fase 5 e barraquinha |
+| 14 | Fase 6 e o primeiro canudo |
+| 17 | Fase 7 e o segundo canudo |
+| 22 | Porta do espaço e o terceiro canudo |
+
+### O mapa como brinquedo
+
+**[Definido]** Passear pelo mapa já deve ser divertido. Comida espalhada pelo chão foi descartada.
+
+- **Gelatina:** o Bob bate e quica por cima. Se cair num buraco, entra na fase.
+- **Árvore:** balança e derruba marshmallows quando o Bob passa perto.
+- **Lago de chocolate:** o Bob atravessa devagar, meio afundado, e sai melado. Se parar no meio, afunda e volta para a margem.
+- **Canudos:** atalhos que levam o Bob de uma ilha a outra, nos dois sentidos.
+- **Montanha:** esconde um **buraco secreto**, com a bandeira "?". Ela fica transparente quando o Bob passa por trás.
+
+### Como as fases ficam nas pastas
+
+**[Definido]** Mundo, Level, Part:
+
+```
+Levels/
+  Candy/
+    Map.tscn          o mapa do mundo
+    Level 1/
+      Part 1.tscn
+      Part 2.tscn
+```
+
+- **Parte nova:** criar `Part 4.tscn` na pasta da fase. O jogo encontra sozinho.
+- **Fase nova:** criar a pasta `Level 9` e colocar um `Scenes/Map/level_hole.tscn` num pedaço do `Map.tscn`, com `level` = 9.
+- **Mundo novo:** criar a pasta com um `Map.tscn` e adicionar o mundo em `current_level.gd` e em `level_library.gd` (pasta e estrelas para abrir).
+- **Mudar o mapa dos doces:** cada pedaço é um nó `piece_...` dentro de `ground`, com `stars_needed`. O Bob anda sobre os polígonos de `land`. Dá para mover tudo no editor.
+- **Ver o mapa crescer sem jogar:** rodando pelo editor, a tecla **E** no mapa dá uma estrela de teste, que não é salva.
+- **Testar uma parte direto:** em `level_manager.tscn`, escolher mundo, fase e parte no nó `load_level` e rodar a cena com F6.
+- **Ganhar todas as estrelas de uma fase:** rodando pelo editor, clicar no botão **TESTE: estrelas** dentro da fase. Essas estrelas ficam salvas.
+- O progresso do jogador fica em `user://progress.json`. Apagar o arquivo zera as estrelas.
 
 ### Conta das estrelas [Definido, números iniciais]
 
@@ -131,11 +197,11 @@ Por mundo: 7 fases x 5 estrelas = 35, mais até 10 do minigame = **45 estrelas**
 | Mundo 3 | 30 | 52 | 70 (74%) | 90 (58%) |
 | Mundo 4 | 35 | 87 | 105 (83%) | 135 (64%) |
 
-O total acumulado considera que as estrelas somam entre os mundos. São 140 etapas nos 4 mundos. Cada arquivo de fase de hoje equivale a uma etapa, e existem 33.
+O total acumulado considera que as estrelas somam entre os mundos. São 140 etapas nos 4 mundos. Existem 33 partes prontas, 26 nos doces e 7 no espaço. A porta do espaço pede 22 estrelas.
 
 ### Barraquinha de minigame [Definido]
 
-Ainda não existe no projeto.
+O minigame ainda não existe no projeto.
 
 - Cada mundo tem **uma barraquinha com um minigame**.
 - O minigame é **outro jogo**, diferente do principal, e também se joga **só com o mouse**.
@@ -151,18 +217,27 @@ Ainda não existe no projeto.
 
 O que existe hoje [No projeto]:
 
-| Mundo | Fases | Conteúdo |
-|---|---|---|
-| **Lobby** | 1 | Portas para as fases; o Bob fica alguns segundos na porta para entrar |
-| **Doces** | 1 a 22 | Base, depois pudim, bloqueio, chiclete e portal |
-| **Doces (bobzinhos)** | 30 a 33 | Urna, balões, portais e vácuo |
-| **Espaço** | 1 a 7 | Pizza, pudim, papagaio e palhaço |
+| Mundo | Fase | Mecânica | Partes | Arquivos antigos |
+|---|---|---|---|---|
+| **Doces** | 1 | Base | 5 | 1 a 5 |
+| | 2 | Pudim | 5 | 6, 7, 8, 12, 13 |
+| | 3 | Base, segunda leva | 3 | 9 a 11 |
+| | 4 | Pudim, segunda leva | 4 | 14 a 17 |
+| | 5 | Chiclete | 2 | 18, 19 |
+| | 6 | Portal | 3 | 20 a 22 |
+| | 7 | Bobzinhos | 3 | 30 a 32 |
+| | 8 (secreta) | Bobzinhos com vácuo | 1 | 33 |
+| **Espaço** | 1 | Base | 2 | 1, 2 |
+| | 2 | Pudim | 2 | 3, 4 |
+| | 3 | Papagaio | 2 | 5, 6 |
+| | 4 | Palhaço | 1 | 7 |
+
+**[Interpretação]** O Claude juntou as fases prontas por mecânica. Para completar 5 partes em cada uma das 7 fases dos doces, faltam 10, sem contar a secreta.
 
 - **[Definido]** O jogo tem vários mundos: **doces** (o inicial), **parque de diversões**, **piratas** e **espaço**. A lista vale por enquanto e ainda pode mudar.
 - **[Em aberto]** A ordem dos mundos depois dos doces.
 - **[No projeto]** Só doces e espaço têm fases. O palhaço (imagem na pasta de circo) e o papagaio (pasta de pirata) já existem, mas hoje aparecem em fases do espaço.
-- **[Definido]** O lobby é o menu principal.
-- As fases 30 a 33 ainda não são alcançadas jogando em sequência.
+- **[Definido]** O mapa é o menu principal. Ele substituiu o lobby antigo.
 - "Neve", "floresta" e "deserto" aparecem no código, mas não estão na lista de mundos.
 
 ### Guia para criar fases [Interpretação]
@@ -192,10 +267,11 @@ O que existe hoje [No projeto]:
 - A ordem dos mundos depois dos doces, e se a lista muda.
 - Ajuste fino dos números de fases e estrelas, depois de testar.
 - O minigame de cada mundo.
-- Se quem sai no meio da fase continua da etapa em que parou.
+- Como o mapa do espaço vai crescer.
+- O que fica na fase secreta de cada mundo, e se ela conta nas 35 estrelas. Hoje dá 1 estrela.
 - O que acontece ao zerar.
 - Quais mecânicas são de cada mundo, principalmente do espaço.
-- Se as fases de bobzinhos contam entre as 7 de cada mundo ou ficam à parte, e se dão estrelas.
+- Se as fases de bobzinhos contam entre as 7 de cada mundo ou ficam à parte. Hoje são a fase 7 dos doces e dão estrelas.
 - Se haverá história, e quanto.
 - Se os botões da interface vão aparecer nas fases. Hoje estão escondidos de propósito.
 

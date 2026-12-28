@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Map/world_map.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Map/map_bob.tscn" id="bob"]
+[ext_resource type="FontFile" uid="uid://cvngtcdy0lodq" path="res://Fonts/Super Mario Bros. NES.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/Map/star_row.gd" id="star"]
+
+[node name="world_map" type="Node2D"]
+script = ExtResource("1")
+
+[node name="scenery" type="Node2D" parent="."]
+z_index = -20
+
+[node name="ground" type="NavigationRegion2D" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="map_bob" parent="ground" instance=ExtResource("bob")]
+unique_name_in_owner = true
+
+[node name="camera" type="Camera2D" parent="."]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 4.0
+
+[node name="start_point" type="Marker2D" parent="."]
+unique_name_in_owner = true
+
+[node name="click_mark" type="Line2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+points = PackedVector2Array(40, 0, 39, 7, 35, 13, 28, 18, 20, 23, 10, 25, 0, 26, -10, 25, -20, 23, -28, 18, -35, 13, -39, 7, -40, 0, -39, -7, -35, -13, -28, -18, -20, -23, -10, -25, -0, -26, 10, -25, 20, -23, 28, -18, 35, -13, 39, -7)
+closed = true
+width = 7.0
+
+[node name="hud" type="CanvasLayer" parent="."]
+
+[node name="total_star" type="Node2D" parent="hud"]
+unique_name_in_owner = true
+position = Vector2(70, 66)
+script = ExtResource("star")
+star_radius = 36.0
+
+[node name="total_label" type="Label" parent="hud"]
+unique_name_in_owner = true
+offset_left = 120.0
+offset_top = 36.0
+offset_right = 420.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.35686275, 0.16470589, 0.3019608, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 0
+vertical_alignment = 1
+

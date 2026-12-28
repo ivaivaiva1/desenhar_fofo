@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Map/map_tree.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b5mv7brituycr" path="res://Sprites/Candy/Enviorement/marshmallow_tree.png" id="t"]
+
+[node name="map_tree" type="Node2D"]
+script = ExtResource("1")
+
+[node name="shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.2)
+polygon = PackedVector2Array(30, 0, 29, 5, 24, 9, 18, 13, 9, 15, 0, 16, -9, 15, -18, 13, -24, 9, -29, 5, -30, 0, -29, -5, -24, -9, -18, -13, -9, -15, -0, -16, 9, -15, 18, -13, 24, -9, 29, -5)
+
+[node name="pivot" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Sprite2D" type="Sprite2D" parent="pivot"]
+position = Vector2(0, -115)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("t")
+
+[node name="body" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="body"]
+polygon = PackedVector2Array(26, 0, 23, 7, 13, 12, 0, 14, -13, 12, -23, 7, -26, 0, -23, -7, -13, -12, -0, -14, 13, -12, 23, -7)
+

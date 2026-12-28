@@ -9,6 +9,7 @@ class_name LevelManager
 @onready var line_collider = get_node("line_collider")
 @onready var load_level: LoadLevel = %load_level
 @onready var state_label: RichTextLabel = $state_label
+@onready var part_stars: PartStars = %part_stars
 var collectables_controller: CollectablesController
 
 var player_pos: Marker2D 
@@ -18,23 +19,31 @@ var little_bob_scene: PackedScene = preload("uid://d0aen8rgrfni3")
 
 var current_state: GAME_STATE = GAME_STATE.DRAWNING
 var rolling_bob
+var is_leaving_part: bool = false
 
 signal clear_lines()
 
 
 func _ready() -> void:
 	CurrentLevel.level_manager = self
-	MusicManager.play_instant(SoundsList.CANDY_WORLD)
+	MusicManager.keep_playing(SoundsList.CANDY_WORLD)
 	level_ui.level_manager = self
 	level_ui.line_controller = line_controller
 	clear_lines.connect(line_rendering.clear)
 	clear_lines.connect(line_collider.clear)
+	part_stars.show_stars()
 
 
 func _process(_delta: float) -> void:
+	if is_leaving_part: return
+	if Input.is_action_just_pressed("back_to_map"):
+		go_to_map()
+		return
+	if Input.is_action_just_pressed("ui_cancel"):
+		skip_part()
+		return
+	
 	if current_state == GAME_STATE.ROLLING:
-		if Input.is_action_just_pressed("ui_cancel"):
-			pass_level()
 		if Input.is_action_just_pressed("ui_accept"):
 			start_drawning()
 			return
@@ -93,22 +102,58 @@ func spawn_little_bobs():
 	rolling_bob = load_level.level_instance.bobzinho_controller
 
 
-func pass_level(call_next_level: bool = true):
+## O Bob comeu tudo e chegou na cama: ganha a estrela desta parte.
+func pass_level():
+	if is_leaving_part: return
+	if !is_testing:
+		Progress.add_star(CurrentLevel.current_world, CurrentLevel.current_level, CurrentLevel.current_part)
+	leave_part()
+
+
+## Pula para a próxima parte sem ganhar a estrela.
+func skip_part():
+	if is_leaving_part: return
+	leave_part()
+
+
+func leave_part():
+	is_leaving_part = true
+	line_controller.finish_line()
+	line_controller.stop_erasing()
 	SfxManager.play_sfx(SoundsList.DUPLICATE_SOUND)
 	Engine.time_scale = 0.1
 	await get_tree().create_timer(0.1).timeout
 	Engine.time_scale = 1
 	level_ui.hide_rolling_ui()
 	if is_testing:
+		is_leaving_part = false
 		start_drawning()
 		return
 	load_level.free_level()
 	if current_state == GAME_STATE.ROLLING:
 		start_drawning()
 	clear_lines.emit()
-	if !call_next_level: return
-	CurrentLevel.current_level += 1
-	load_level.do_load_level()
+	if !load_level.load_next_part():
+		go_to_map()
+		return
+	is_leaving_part = false
+	part_stars.show_stars()
+
+
+## Só para testar: ganha as estrelas de todas as partes desta fase e volta para o mapa.
+func win_whole_level():
+	if is_leaving_part: return
+	var world := CurrentLevel.current_world
+	var level := CurrentLevel.current_level
+	for part in LevelLibrary.get_parts(world, level):
+		Progress.add_star(world, level, part)
+	SfxManager.play_sfx(SoundsList.DUPLICATE_SOUND)
+	go_to_map()
+
+
+func go_to_map():
+	is_leaving_part = true
+	SceneTransition.change_scene(LevelLibrary.map_path(CurrentLevel.current_world))
 
 
 enum GAME_STATE{
